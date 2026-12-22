@@ -17,7 +17,8 @@ jobs:
       github.event.pull_request.head.ref != 'main'
     runs-on: ubuntu-latest
     steps:
-      - run: gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH"
+      # Encode % and #: left raw, merging "dev#12" would delete dev.
+      - run: gh api -X DELETE "repos/$REPO/git/refs/heads/$(printf %s "$BRANCH" | sed 's/%/%25/g; s/#/%23/g')"
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
