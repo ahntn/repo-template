@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# IDEs run hooks without the shell profile, so load nvm if pnpm is missing.
+if ! command -v pnpm >/dev/null 2>&1 && [ -s "$HOME/.nvm/nvm.sh" ]; then
+  set +eu
+  . "$HOME/.nvm/nvm.sh"
+  set -eu
+fi
+
+"$(git rev-parse --show-toplevel)/scripts/check.sh"

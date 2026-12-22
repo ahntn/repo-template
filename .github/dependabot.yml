@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    target-branch: dev
+    directory: "/"
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore"
+
+  # Add your package manager (npm, gomod, uv, ...) with the same target-branch.

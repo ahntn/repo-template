@@ -1,0 +1,26 @@
+name: CI
+
+# No CI on dev or work branches, to save Actions minutes.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['release/**']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # The ruleset on main requires a check with this job name.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Add language setup here (setup-node, setup-go, setup-uv, ...).
+
+      - run: ./scripts/check.sh
